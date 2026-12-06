@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152f"><meta name="description" content="A little birthday universe made with love for Lovely.">
+  <title>The Lovely Experience ✦</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div><div class="aurora" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <button class="music-toggle" id="musicToggle" aria-label="Turn background music on or off">♫ <span>Music off</span></button>
+  <audio id="bgm" src="assets/darling-bgm.mp3" preload="auto" loop></audio>
+
+  <main>
+    <section class="screen hero-screen active" id="welcome">
+      <div class="eyebrow">A LITTLE SECRET FROM VARSHINI</div>
+      <div class="moon">✦</div>
+      <p class="soft-intro">Someone has created something special for you...</p>
+      <h1>Hey <em>Lovely</em>...</h1>
+      <p class="hero-sub">This little world was made just for you.</p>
+      <button class="primary-btn" id="openEnvelope">Open your little surprise <span>♡</span></button>
+      <div class="envelope-wrap" id="envelope" aria-hidden="true"><div class="envelope"><div class="envelope-flap"></div><div class="envelope-heart">♥</div></div></div>
+      <div class="bottom-note">A friendship written in stars ✦</div>
+    </section>
+
+    <section class="screen password-screen" id="passwordScreen">
+      <div class="eyebrow">JUST BETWEEN US</div><div class="lock-icon">✧</div>
+      <h2>A tiny password first</h2><p class="muted">A little clue: what do I call you?</p>
+      <form id="passwordForm" class="password-form"><input id="passwordInput" type="password" placeholder="Enter your secret word" autocomplete="off" aria-label="Secret password"><button class="primary-btn" type="submit">Unlock my surprise</button></form>
+      <p class="error" id="passwordError" role="status"></p><p class="tiny">Psst... all lowercase 😉</p>
+    </section>
+
+    <section class="screen quiz-screen" id="quizScreen">
+      <div class="eyebrow">BEFORE THE MEMORIES ✦</div><h2>Let's see how well you know our little world</h2>
+      <div class="progress"><span id="quizProgress"></span></div>
+      <p class="quiz-count" id="quizCount">QUESTION 1 OF 3</p>
+      <h3 id="questionText"></h3><div class="answers" id="answerList"></div>
+      <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+      <button class="primary-btn hidden" id="nextQuestion">Next question <span>→</span></button>
+    </section>
+
+    <section class="screen main-site" id="mainSite">
+      <header class="site-nav"><a class="brand" href="#top">✦ THE LOVELY EXPERIENCE</a><nav><a href="#story">Our story</a><a href="#gallery">Memories</a><a href="#letter">A letter</a><a href="#surprises">Surprises</a></nav></header>
+      <section class="welcome-panel" id="top">
+        <div class="eyebrow">DECEMBER 16 · A DAY FOR YOU</div>
+        <div class="cover-frame"><img src="assets/memory-01.jpg" alt="A favourite friendship memory" class="cover-photo"></div>
+        <h1>Happy almost-birthday, <em>Lovely</em> 💙</h1>
+        <p class="hero-sub">A whole little universe, made with love by Varshini.</p>
+        <div class="countdown-card"><p class="eyebrow">THE COUNTDOWN TO YOUR DAY</p><div class="countdown" id="countdown"><div><strong id="days">--</strong><span>Days</span></div><div><strong id="hours">--</strong><span>Hours</span></div><div><strong id="minutes">--</strong><span>Minutes</span></div><div><strong id="seconds">--</strong><span>Seconds</span></div></div><p class="tiny" id="countdownCaption">Counting down to 12:00 AM · India Standard Time</p></div>
+        <a class="scroll-cue" href="#story">Scroll into our story ↓</a>
+      </section>
+
+      <section class="content-section" id="story"><div class="section-heading"><span class="eyebrow">CHAPTER 01</span><h2>And then, our paths crossed...</h2><p>It all began at an inter-college event. A simple meeting that became a friendship I am so glad to have.</p></div>
+        <div class="timeline"><article class="timeline-card"><span class="timeline-dot">✦</span><div><p class="eyebrow">THE BEGINNING</p><h3>One event. One hello. A new friendship.</h3><p>Who knew that an inter-college event would become the beginning of so many memories?</p></div></article><article class="timeline-card"><span class="timeline-dot">♡</span><div><p class="eyebrow">THE LITTLE MOMENTS</p><h3>Our kind of memories</h3><p>Random pictures, silly expressions, smiles, and moments that feel special simply because we shared them.</p></div></article><article class="timeline-card"><span class="timeline-dot">∞</span><div><p class="eyebrow">STILL WRITING</p><h3>This story is not finished</h3><p>There are so many more memories waiting for us. This is just one beautiful chapter.</p></div></article></div>
+      </section>
+
+      <section class="content-section gallery-section" id="gallery"><div class="section-heading"><span class="eyebrow">CHAPTER 02</span><h2>A gallery full of us 📸</h2><p>Fourteen little snapshots. So many reasons to smile.</p></div><div class="photo-grid" id="photoGrid"></div></section>
+
+      <section class="content-section letter-section" id="letter"><div class="letter-card"><div class="letter-top">✧ A SPECIAL LETTER FROM YOUR BESTIE VARSHINI ✧</div><h2>Happy Birthday My Lovely! 💙🎂</h2>
+        <h3>A Special Letter From Your Bestie Varshini ❤️</h3>
+        <p>Dear Lovely,</p>
+        <p>First of all, Happiest Birthday to you, my girl! ❤️</p>
+        <p>Nuvvu naa life loki vachina tarvatha, naa life lo chaala beautiful memories add ayyayi. Mana friendship ela start ayyindo teliyadu, kaani ee friendship naaku chaala special.</p>
+        <p>Inter-college event lo manam first time meet ayyam. Appudu manam strangers, kaani ippudu best friends ayyam. Oka small introduction intha beautiful friendship ga maaruthundani nenu assalu expect cheyyaledu.</p>
+        <p>Nuvvu oka special person. Nee cuteness, nee craziness, nee funny nature, nee caring anni naaku chaala ishtam.</p>
+        <p>Sometimes nuvvu nannu navvisthav, sometimes irritate chesthav, but at the end of the day, nee friendship naaku chaala happiness isthundi. 😂❤️</p>
+        <p>I really feel lucky to have a best friend like you.</p>
+        <p>Nuvvu eppudu ilage happy ga undali. Nee life lo nuvvu anukunnavi anni jaragali. Nee dreams anni nijam avvali. Nuvvu life lo chaala heights ki vellali.</p>
+        <p>Life lo enni problems vachina, enni changes vachina, mana friendship matram eppatiki change avvakudadhu.</p>
+        <p>Mana madhya enni silly fights vachina, enni arguments vachina, last ki manam malli navvukuntu undali.</p>
+        <p>I wish we could create thousands of memories together, take millions of pictures, laugh at silly things and enjoy every little moment.</p>
+        <p>And my foodie girl, nee birthday roju cake tho paatu unlimited biryani kuda enjoy cheyyali! 😂🍗</p>
+        <p>One thing I want you to remember: You are always special, you are always valuable, and you deserve all the happiness in this world.</p>
+        <p>Nenu prathi sari express cheyyakapovachu, kaani nuvvu naa life lo entha important oh neeku teliyali.</p>
+        <p>Thank you for being my friend, thank you for all the smiles, and thank you for being YOU.</p>
+        <p>I hope our friendship continues forever, with more craziness, more happiness and countless beautiful memories.</p>
+        <p><strong>Once again, HAPPY BIRTHDAY MY LOVELY! 💙</strong></p>
+        <p>Keep smiling, keep shining and never change yourself.</p>
+        <p class="letter-sign">Forever yours,<br><strong>Your Bestie, Varshini ❤️</strong></p>
+        <p><em>Love you loads, my girl! 🥹💙</em></p>
+        <div class="letter-star">✦</div>
+      </div></section>
+
+      <section class="content-section quiz-recap"><div class="section-heading"><span class="eyebrow">A LITTLE FRIENDSHIP FUN</span><h2>One thing is certain...</h2><p>You're my favourite partner in random memories, and this friendship deserves its own celebration.</p></div><div class="biryani-card"><div class="biryani-emoji">🍛</div><div><p class="eyebrow">VERY IMPORTANT FRIENDSHIP RULE</p><h3>Good friends share memories. Best friends share biryani.</h3><p>And Lovely, you deserve the biggest plate. 😌</p></div></div></section>
+
+      <section class="content-section cake-section" id="surprises"><div class="section-heading"><span class="eyebrow">CHAPTER 03 · MAKE A WISH</span><h2>A cake just for you 🎂</h2><p>Tap each candle flame to blow it out. Make your sweetest wish!</p></div>
+        <div class="cake-area"><div class="candles"><button class="candle" aria-label="Blow out candle 1"><i></i></button><button class="candle" aria-label="Blow out candle 2"><i></i></button><button class="candle" aria-label="Blow out candle 3"><i></i></button></div><div class="cake-top"></div><div class="cake-body"><span>Lovely</span></div><div class="cake-plate"></div></div>
+        <p class="cake-message" id="cakeMessage">Three little candles. Three big wishes. ✨</p>
+        <div class="gift-grid"><article class="gift-card"><div>🏆</div><p class="eyebrow">GIFT 01</p><h3>Best Friends Forever</h3><p>A tiny reminder that this friendship is one of my favourite things.</p><button class="outline-btn" id="certificateBtn">Open certificate</button></article><article class="gift-card"><div>💌</div><p class="eyebrow">GIFT 02</p><h3>A secret note</h3><p>Whenever you need a smile, remember that someone is cheering for you.</p><button class="outline-btn" id="secretNoteBtn">Reveal note</button></article><article class="gift-card"><div>🎞️</div><p class="eyebrow">GIFT 03</p><h3>Our photo moments</h3><p>Your little photo journey is waiting above in the memories gallery.</p><a class="outline-btn" href="#gallery">Visit gallery</a></article></div>
+      </section>
+
+      <section class="midnight-reveal" id="midnightReveal"><div class="eyebrow">THE MOMENT WE'VE BEEN WAITING FOR</div><div class="big-star">✦</div><h2>It's your day, <em>Lovely!</em></h2><p class="birthday-line">HAPPIEST BIRTHDAY TO YOU! 🎂</p><p>May this new year of your life bring you endless reasons to smile. You deserve all the happiness in the world.</p><button class="primary-btn" id="fireworksBtn">Celebrate again ✨</button></section>
+      <section class="certificate hidden" id="certificate"><div class="cert-border"><p class="eyebrow">A VERY OFFICIAL, VERY IMPORTANT DOCUMENT</p><div class="cert-crown">♛</div><h2>BEST FRIENDS<br><em>FOREVER</em></h2><p>This certificate is lovingly presented to</p><h3>LOVELY</h3><p>For being an irreplaceable part of this friendship.</p><div class="cert-names"><span>VARSHINI</span><span>♡</span><span>LOVELY</span></div><p class="cert-footer">Issued with love · December 16, 2026</p><button class="primary-btn" id="printCertificate">Print / Save certificate</button><button class="text-btn" id="closeCertificate">Close</button></div></section>
+      <footer><div class="footer-star">✦</div><p>No matter where life takes us, you'll always be my favourite person, Lovely.</p><span>Made with love by Varshini · 16.12.2026</span></footer>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body></html>
